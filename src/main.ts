@@ -18,6 +18,7 @@ interface Experience {
   company: string;
   period: string;
   description: string;
+  technologies: string[];
 }
 
 const projects: Project[] = [
@@ -132,19 +133,22 @@ const experiences: Experience[] = [
     title: "AI/ML Engineer (Contract)",
     company: "EdTech Platform (Anonymized)",
     period: "Sep 2025 – Present",
-    description: "Built an AI system using Azure OpenAI that generates educational content across multiple map types with 98.5% schema compliance. Developed ETL pipelines and automated testing that reduced API costs by 29% and improved the worst-performing content type from 49% to 99% success rate."
+    description: "Fine-tuned AI models and built ETL pipelines for structured data validation, enabling generation of parseable SVG-formatted JSON for custom rendering systems. Developed automated evaluation suites that reduced API costs by 74% and improved output quality from 17% to 100% success rate for the most challenging content types.",
+    technologies: ["Python", "TypeScript", "React", ".NET", "Azure OpenAI", "ETL Pipelines", "Eval Suite Development", "API Integration", "Schema Validation"]
   },
   {
     title: "Software Development Intern",
     company: "Clearwater Analytics",
     period: "Jun 2024 – Aug 2024",
-    description: "Developed a data migration tool for graph database transitions that simplified the process for the R&D team. Worked on storage optimization that helped reduce costs and improved system efficiency."
+    description: "Led a pilot migration from MS SQL Server to AWS Neptune, designing a relation-based schema that reduced account retrieval from linear to constant time while improving normalization and cost efficiency. Though the pilot wasn't scaled to production, the bulk migration tools and flattened schema scripts were later repurposed by the R&D team for a successful Snowflake migration.",
+    technologies: ["Python", "Java", "Spring Boot", "Terraform", "AWS", "MS SQL Server", "Amazon Neptune", "S3", "Data Migration"]
   },
   {
     title: "Software Engineer (Co-op)",
     company: "WJTB Radio, NJIT",
     period: "Mar 2023 – May 2025", 
-    description: "Helped improve system reliability for the radio station and worked on scaling our streaming infrastructure. Led a team of 5 developers and implemented CI/CD automation to reduce deployment issues. The streaming now handles 1,000+ concurrent listeners more consistently."
+    description: "Re-architected a monolithic radio streaming service into microservice-based infrastructure, enabling live video integration alongside audio streams. Led a team of 5 developers and implemented CI/CD automation that improved deployment reliability. The refactored system now consistently handles 1,000+ concurrent listeners with integrated video streaming capabilities.",
+    technologies: ["TypeScript", "React", "Next.js", "Node.js", "Express", "CI/CD", "GitHub Actions", "Streaming Infrastructure", "Project Management"]
   }
 ];
 
@@ -189,7 +193,7 @@ function openModal(project: Project) {
             <p class="text-terminal-fg/90 leading-relaxed">${project.feedback}</p>
           </div>
           
-  <div>
+          <div>
             <h3 class="text-terminal-green font-semibold mb-2">$ cat challenges_solved.md</h3>
             <p class="text-terminal-fg/90 leading-relaxed">${project.challenges}</p>
           </div>
@@ -270,9 +274,9 @@ function renderPortfolio() {
             <span class="prompt">$</span> <span class="command">cat about.txt</span>
           </div>
           <div class="text-sm leading-relaxed text-terminal-fg/90">
-            In my own time, I like to build software that brings access to people who can't afford paywalls and want cleaner, faster, more functional experiences. 
             As a working professional, I focus on integrating AI capabilities into existing products, building scalable pipelines, and helping teams unblock development 
             challenges through technical debt reduction and API development.
+            In my own time, I like to build software that brings access to people who can't afford paywalls and want cleaner, faster, more functional experiences. 
             <br><br>
             I'm drawn to projects that eliminate friction and make complex things feel simple. I believe the best software gets out of your way 
             and lets you focus on what matters. Whether it's democratizing access to design tools or streamlining developer workflows, 
@@ -292,6 +296,9 @@ function renderPortfolio() {
               <div class="border border-terminal-accent/20 p-3">
                 <div class="text-terminal-accent font-semibold">${exp.title}</div>
                 <div class="text-terminal-fg/80">${exp.company} | ${exp.period}</div>
+                <div class="flex flex-wrap gap-1 mt-2">
+                  ${exp.technologies.map(tech => `<span class="tech-tag">${tech}</span>`).join('')}
+                </div>
                 <div class="text-terminal-fg/70 text-xs mt-2 leading-relaxed">${exp.description}</div>
               </div>
             `).join('')}
